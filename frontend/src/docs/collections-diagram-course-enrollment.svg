@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+<title id="title">Course Enrollment Management System database ER diagram</title>
+<desc id="desc">Three SQLite tables: users, courses and enrollments. Users connect to courses as instructors and to enrollments as students. Courses connect to enrollments. Enrollments is the junction table for the many-to-many student-course relationship.</desc>
+<defs>
+  <style>
+    .bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2;rx:16}
+    .head{fill:#17365d}.head2{fill:#245b83}.head3{fill:#6b4c9a}
+    .ht{font:700 25px Arial,sans-serif;fill:#fff}.sub{font:14px Arial,sans-serif;fill:#eaf2f8}
+    .field{font:17px 'Courier New',monospace;fill:#1f2937}.tag{font:700 13px Arial,sans-serif;fill:#475569}
+    .section{font:700 20px Arial,sans-serif;fill:#172b4d}.note{font:16px Arial,sans-serif;fill:#334155}
+    .solid{fill:none;stroke:#0f766e;stroke-width:4}.dashed{fill:none;stroke:#b45309;stroke-width:4;stroke-dasharray:11 9}
+    .lineLabel{font:700 15px Arial,sans-serif;fill:#0f4c5c}.legend{font:15px Arial,sans-serif;fill:#334155}
+    .pill{fill:#ecfeff;stroke:#67e8f9;stroke-width:1.5;rx:9}.pilltext{font:700 13px Arial,sans-serif;fill:#155e75}
+  </style>
+  <marker id="arrowTeal" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker>
+  <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+</defs>
+<rect class="bg" width="1600" height="1120"/>
+<text x="70" y="66" class="section" style="font-size:34px">Course Enrollment Management System</text>
+<text x="70" y="101" class="note">SQLite database · tables, keys and relationships</text>
+
+<!-- USERS -->
+<rect x="80" y="170" width="430" height="445" class="panel"/>
+<path d="M96 170 H494 Q510 170 510 186 V245 H80 V186 Q80 170 96 170Z" class="head"/>
+<text x="112" y="207" class="ht">USERS</text><text x="112" y="231" class="sub">Student and instructor accounts</text>
+<rect x="390" y="187" width="94" height="28" class="pill"/><text x="437" y="206" text-anchor="middle" class="pilltext">ACCOUNT</text>
+<text x="112" y="286" class="field">id</text><text x="450" y="286" text-anchor="end" class="tag">PK · INTEGER</text>
+<line x1="105" y1="301" x2="485" y2="301" stroke="#e2e8f0"/>
+<text x="112" y="333" class="field">name</text><text x="450" y="333" text-anchor="end" class="tag">TEXT · NOT NULL</text>
+<text x="112" y="377" class="field">email</text><text x="450" y="377" text-anchor="end" class="tag">TEXT · UNIQUE · NOCASE</text>
+<text x="112" y="421" class="field">password_hash</text><text x="450" y="421" text-anchor="end" class="tag">TEXT · NOT NULL</text>
+<text x="112" y="465" class="field">role</text><text x="450" y="465" text-anchor="end" class="tag">CHECK: STUDENT / INSTRUCTOR</text>
+<text x="112" y="509" class="field">created_at</text><text x="450" y="509" text-anchor="end" class="tag">TEXT · DEFAULT TIMESTAMP</text>
+<line x1="105" y1="536" x2="485" y2="536" stroke="#e2e8f0"/>
+<text x="112" y="570" class="note">One account role per user</text>
+<text x="112" y="594" class="note">Password is stored as a bcrypt hash</text>
+
+<!-- COURSES -->
+<rect x="1090" y="170" width="430" height="445" class="panel"/>
+<path d="M1106 170 H1504 Q1520 170 1520 186 V245 H1090 V186 Q1090 170 1106 170Z" class="head2"/>
+<text x="1122" y="207" class="ht">COURSES</text><text x="1122" y="231" class="sub">Courses created by instructors</text>
+<rect x="1400" y="187" width="94" height="28" class="pill"/><text x="1447" y="206" text-anchor="middle" class="pilltext">COURSE</text>
+<text x="1122" y="286" class="field">id</text><text x="1490" y="286" text-anchor="end" class="tag">PK · INTEGER</text>
+<line x1="1115" y1="301" x2="1495" y2="301" stroke="#e2e8f0"/>
+<text x="1122" y="333" class="field">instructor_id</text><text x="1490" y="333" text-anchor="end" class="tag">FK → users.id</text>
+<text x="1122" y="377" class="field">title</text><text x="1490" y="377" text-anchor="end" class="tag">TEXT · NOT NULL</text>
+<text x="1122" y="421" class="field">description</text><text x="1490" y="421" text-anchor="end" class="tag">TEXT · DEFAULT ''</text>
+<text x="1122" y="465" class="field">start_date</text><text x="1490" y="465" text-anchor="end" class="tag">TEXT · NOT NULL</text>
+<text x="1122" y="509" class="field">created_at</text><text x="1490" y="509" text-anchor="end" class="tag">TEXT · DEFAULT TIMESTAMP</text>
+<line x1="1115" y1="536" x2="1495" y2="536" stroke="#e2e8f0"/>
+<text x="1122" y="570" class="note">Each course has one instructor</text>
+<text x="1122" y="594" class="note">Instructor deletion cascades to courses</text>
+
+<!-- ENROLLMENTS -->
+<rect x="585" y="700" width="430" height="345" class="panel"/>
+<path d="M601 700 H999 Q1015 700 1015 716 V775 H585 V716 Q585 700 601 700Z" class="head3"/>
+<text x="617" y="737" class="ht">ENROLLMENTS</text><text x="617" y="761" class="sub">Junction table: students ↔ courses</text>
+<rect x="895" y="717" width="94" height="28" class="pill"/><text x="942" y="736" text-anchor="middle" class="pilltext">LINK</text>
+<text x="617" y="815" class="field">id</text><text x="985" y="815" text-anchor="end" class="tag">PK · INTEGER</text>
+<line x1="610" y1="830" x2="990" y2="830" stroke="#e2e8f0"/>
+<text x="617" y="862" class="field">student_id</text><text x="985" y="862" text-anchor="end" class="tag">FK → users.id</text>
+<text x="617" y="904" class="field">course_id</text><text x="985" y="904" text-anchor="end" class="tag">FK → courses.id</text>
+<text x="617" y="946" class="field">status</text><text x="985" y="946" text-anchor="end" class="tag">TEXT · DEFAULT ENROLLED</text>
+<text x="617" y="988" class="field">enrolled_at</text><text x="985" y="988" text-anchor="end" class="tag">TEXT · DEFAULT TIMESTAMP</text>
+
+<!-- Relationship connectors -->
+<path d="M510 280 H800 V145 H1305 V170" class="dashed" marker-end="url(#arrowAmber)"/>
+<rect x="842" y="126" width="260" height="28" fill="#f7f9fc"/>
+<text x="972" y="146" text-anchor="middle" class="lineLabel">1:M · instructor_id</text>
+<path d="M295 615 V650 H700 V700" class="dashed" marker-end="url(#arrowAmber)"/>
+<text x="360" y="642" class="lineLabel">1:M · student_id</text>
+<path d="M1305 615 V650 H900 V700" class="dashed" marker-end="url(#arrowAmber)"/>
+<text x="1070" y="642" class="lineLabel">1:M · course_id</text>
+
+<!-- Relationship notes -->
+<rect x="70" y="820" width="440" height="175" class="panel"/>
+<text x="100" y="860" class="section">USER → COURSE</text>
+<text x="100" y="895" class="note">1 instructor can create 0..many courses.</text>
+<text x="100" y="925" class="note">Each course references exactly 1 instructor.</text>
+<text x="100" y="965" class="tag">FK: courses.instructor_id</text>
+
+<rect x="1090" y="820" width="440" height="175" class="panel"/>
+<text x="1120" y="860" class="section">STUDENT ↔ COURSE</text>
+<text x="1120" y="895" class="note">Many students can join many courses.</text>
+<text x="1120" y="925" class="note">ENROLLMENTS resolves this M:M relationship.</text>
+<text x="1120" y="965" class="tag">UNIQUE(student_id, course_id)</text>
+
+<!-- Legend -->
+<line x1="75" y1="1080" x2="145" y2="1080" class="dashed"/><text x="160" y="1086" class="legend">Foreign-key reference (FK)</text>
+<rect x="465" y="1068" width="24" height="24" class="pill"/><text x="500" y="1086" class="legend">Database table</text>
+<text x="760" y="1086" class="legend">PK = primary key · FK = foreign key · UK = unique key</text>
+</svg>
